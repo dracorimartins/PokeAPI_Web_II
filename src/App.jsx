@@ -1,0 +1,48 @@
+import { useState } from 'react'
+/* DEIXAR PRA VER O TEMPLATE */
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+/* DEIXAR PRA VER O TEMPLATE */
+import IF_gif from './assets/IF_gif.gif'
+import code_gif from './assets/code gif.gif'
+import './PokeAPI.css'
+
+function PokeAPI() {
+
+  return (
+    <>
+        <div class="esqbg"> 
+            
+
+            <div class="circinza">
+                <div class="ciraqua"><img src={IF_gif} alt="IF Gif" /></div>
+            </div>
+
+            <div class="esqint">
+                <div class="visor">
+                    <div class="tela_visor"><img src={code_gif} alt="Code Gif" /></div> 
+                </div>
+            </div>
+
+            <div class="esferas"> 
+                <div class="esfr"> 
+                </div>
+                <div class="esfy"> 
+                </div>
+                <div class="esfg"> 
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="dirbg"> 
+        
+        </div>
+
+    </>
+  )
+}
+
+export default PokeAPI
