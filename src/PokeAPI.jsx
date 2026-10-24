@@ -10,9 +10,10 @@ import './PokeAPI.css'
 
 function PokeAPI() {
 
-  return (
+return (
     <>
-        <div class="esqbg"> 
+        <div class="pokedex">
+            <div class="esqbg"> 
             
 
             <div class="circinza">
@@ -33,16 +34,20 @@ function PokeAPI() {
                 <div class="esfg"> 
                 </div>
             </div>
-        </div>
+            </div>
 
-
-
-        <div class="dirbg"> 
+            <div class="dirbg"> 
         
+            </div>
+
+
         </div>
+
+
+
 
     </>
-  )
+)
 }
 
 export default PokeAPI
