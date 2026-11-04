@@ -34,8 +34,8 @@ return (
                 </div>
 
                 <div class="botoes">
-                    <div class="botaoverm"></div>
-                    <div class="botaoazul"></div>
+                    <div class="botaoverm">NOME/ID</div>
+                    <div class="botaoazul">TIPO</div>
                 </div>
 
                 <div class="pesquisa">
@@ -56,7 +56,20 @@ return (
             </div>
 
             <div class="dirbg"> 
-        
+                <div class="telastats"></div>
+
+                <div class="lista">
+                    <div class='local1' id='itemlista'></div>
+                    <div class='local2' id='itemlista'></div>
+                    <div class='local3' id='itemlista'></div>
+                    <div class='local4' id='itemlista'></div>
+                    <div class='local5' id='itemlista'></div>
+                    <div class='local6' id='itemlista'></div>
+                    <div class='local7' id='itemlista'></div>
+                    <div class='local8' id='itemlista'></div>
+                    <div class='local9' id='itemlista'></div>
+                    <div class='local10'id='itemlista'></div>
+                </div>
             </div>
 
 
