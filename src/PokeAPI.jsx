@@ -12,6 +12,15 @@ import magnifyingGlass from './assets/magnifying-glass.png'
 import './PokeAPI.css'
 
 function PokeAPI() {
+    const [nome, setNome] = useState('')
+    const [pokemon, setPokemon] = useState({})
+
+    function buscarPokemon() {
+        fetch(`https://pokeapi.co/api/v2/pokemon/${nome}`)
+            .then(response => response.json())
+            .then(data => setPokemon(data))
+            .catch(error => console.error(error))
+    }
 
 return (
     <>
@@ -30,7 +39,7 @@ return (
                         <div class="verm2"></div>
                     </div>
 
-                    <div class="tela_visor"><img src={code_gif} alt="Code Gif" /></div> 
+                    <div class="tela_visor"><img src={pokemon.sprites?.front_default || code_gif} alt={pokemon.name || "Code Gif"} /></div> 
                 </div>
 
                 <div class="botoes">
@@ -39,8 +48,8 @@ return (
                 </div>
 
                 <div class="pesquisa">
-                    <div class="botaopesq"><img src={magnifyingGlass} alt="Procurar" /></div>
-                    <div class="barrapesq"><input class="inputpesquisa" type="text" name="pesquisa" id="" placeholder="Nome ou ID do Pokemon"/></div>
+                    <div class="botaopesq" onClick={buscarPokemon}><img src={magnifyingGlass} alt="Procurar" /></div>
+                    <div class="barrapesq"><input class="inputpesquisa" type="text" name="pesquisa" value={nome} onChange={e => setNome(e.target.value)} onKeyDown={e => e.key === 'Enter' && buscarPokemon()} placeholder="Nome ou ID do Pokemon"/></div>
                 </div>
 
             </div>
@@ -56,7 +65,7 @@ return (
             </div>
 
             <div class="dirbg"> 
-                <div class="telastats"></div>
+                <div class="telastats">{pokemon.name}</div>
 
                 <div class="lista">
                     <div class='local1' id='itemlista'></div>
