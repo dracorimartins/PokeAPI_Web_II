@@ -35,14 +35,41 @@ function PokeAPI() {
     }
 
     function buscarStats(lista) {
-        Promise.all(
-            lista.map(({ name }) =>
-                fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
+     
+            for (let i = 0; i < lista.length; i++) {
+                fetch(`https://pokeapi.co/api/v2/pokemon/${lista[i].name}`)
                     .then(response => /** @type {Promise<Pokemon>} */ (response.json()))
-            )
-        )
-            .then(data => setListaStatsPokemon(data))
+                    .then(data => {
+                        setListaStatsPokemon(listaStatsPokemon => [...listaStatsPokemon, data])
+                    })
+                    .catch(error => console.error(error))
+                }
+    }
+
+    function buscarStatsTypes(lista) {
+            for (let i = 0; i < lista.length; i++) {
+                fetch(`https://pokeapi.co/api/v2/pokemon/${lista[i].pokemon.name}`)
+                    .then(response => /** @type {Promise<Pokemon>} */ (response.json()))
+                    .then(data => {
+                        listaStatsPokemon.length = 0
+                        setListaStatsPokemon(listaStatsPokemon => [...listaStatsPokemon, data])                    
+                    })
+                    .catch(error => console.error(error))
+                }
+    }
+    function buscartype(type) {
+        fetch(`https://pokeapi.co/api/v2/type/${type}?limit=10`)
+            .then(response => response.json())
+            .then(data => buscarStatsTypes(data.pokemon))
             .catch(error => console.error(error))
+    }
+
+    function handlePreviousPage() {
+        setPage(prevPage => Math.max(prevPage - 10, 0))
+    }
+
+    function handleNextPage() {
+        setPage(prevPage => prevPage + 10)
     }
 
 
@@ -98,7 +125,7 @@ return (
                 
 
                 <div class="lista">
-                    <div class='local1' id='itemlista'>
+                    <div class='local1' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[0])}>
                         <img
                                 src={listaStatsPokemon[0]?.sprites?.other?.['official-artwork']?.front_default}
                                 alt={listaStatsPokemon[0]?.name}
@@ -106,7 +133,7 @@ return (
                             <span>{listaStatsPokemon[0]?.name}</span>
                             <span>{listaStatsPokemon[0]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local2' id='itemlista'>
+                    <div class='local2' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[1])}>
                         <img
                             src={listaStatsPokemon[1]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[1]?.name}
@@ -114,7 +141,7 @@ return (
                         <span>{listaStatsPokemon[1]?.name}</span>
                         <span>{listaStatsPokemon[1]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local3' id='itemlista'>
+                    <div class='local3' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[2])}>
                         <img
                             src={listaStatsPokemon[2]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[2]?.name}
@@ -122,7 +149,7 @@ return (
                         <span>{listaStatsPokemon[2]?.name}</span>
                         <span>{listaStatsPokemon[2]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local4' id='itemlista'>
+                    <div class='local4' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[3])}>
                         <img
                             src={listaStatsPokemon[3]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[3]?.name}
@@ -130,7 +157,7 @@ return (
                         <span>{listaStatsPokemon[3]?.name}</span>
                         <span>{listaStatsPokemon[3]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local5' id='itemlista'>
+                    <div class='local5' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[4])}>
                         <img
                             src={listaStatsPokemon[4]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[4]?.name}
@@ -138,7 +165,7 @@ return (
                         <span>{listaStatsPokemon[4]?.name}</span>
                         <span>{listaStatsPokemon[4]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local6' id='itemlista'>
+                    <div class='local6' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[5])}>
                         <img
                             src={listaStatsPokemon[5]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[5]?.name}
@@ -146,7 +173,7 @@ return (
                         <span>{listaStatsPokemon[5]?.name}</span>
                         <span>{listaStatsPokemon[5]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local7' id='itemlista'>
+                    <div class='local7' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[6])}>
                         <img
                             src={listaStatsPokemon[6]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[6]?.name}
@@ -154,7 +181,7 @@ return (
                         <span>{listaStatsPokemon[6]?.name}</span>
                         <span>{listaStatsPokemon[6]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local8' id='itemlista'>
+                    <div class='local8' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[7])}>
                         <img
                             src={listaStatsPokemon[7]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[7]?.name}
@@ -162,7 +189,7 @@ return (
                         <span>{listaStatsPokemon[7]?.name}</span>
                         <span>{listaStatsPokemon[7]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local9' id='itemlista'>
+                    <div class='local9' id='itemlista' onClick={() => setPokemon(listaStatsPokemon[8])}>
                         <img
                             src={listaStatsPokemon[8]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[8]?.name}
@@ -170,7 +197,7 @@ return (
                         <span>{listaStatsPokemon[8]?.name}</span>
                         <span>{listaStatsPokemon[8]?.types[0]?.type.name}</span>
                     </div>
-                    <div class='local10'id='itemlista'>
+                    <div class='local10'id='itemlista' onClick={() => setPokemon(listaStatsPokemon[9])}>
                         <img
                             src={listaStatsPokemon[9]?.sprites?.other?.['official-artwork']?.front_default}
                             alt={listaStatsPokemon[9]?.name}
@@ -183,7 +210,7 @@ return (
                 <div class="botaosort">
                     <div className='nometype'>TIPO:</div>
                     <div className='inputtype'>
-                        <select name="" id="">
+                        <select name="" id="" onChange={e => buscartype(e.target.value)}>
                             <option value="all">Todos</option>
                             <option value="normal">Normal</option>
                             <option value="fire">Fogo</option>
