@@ -6,7 +6,6 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg' 
 */
 import IF_gif from './assets/IF_gif.gif'
-import code_gif from './assets/code gif.gif'
 import magnifyingGlass from './assets/magnifying-glass.png'
 import './PokeAPI.css'
 
@@ -190,9 +189,12 @@ return (
             <div class="esqbg"> 
             
 
-            <div class="circinza">
-                <div class="ciraqua"><img src={IF_gif} alt="IF Gif" /></div>
-            </div>
+            <a href="https://portal.ifpe.edu.br/jaboatao/" target="_blank" rel="noopener noreferrer">
+                <div class="circinza">
+                    
+                    <div class="ciraqua"><img src={IF_gif} alt="IF Gif" /></div>
+                </div>
+            </a>
 
             <div class="esqint">
                 <div class="visor">
@@ -202,10 +204,16 @@ return (
                         <div class="verm2"></div>
                     </div>
 
-                    <div class="tela_visor"><img src={pokemon?.sprites?.other?.['official-artwork']?.front_default || code_gif} alt={pokemon?.name || "Code Gif"} /></div> 
+                    <div className="tela_visor">
+                        {pokemon && (
+                            <img
+                                src={pokemon.sprites?.other?.['official-artwork']?.front_default || pokemon.sprites?.front_default || ''}
+                                alt={pokemon.name}
+                            />
+                        )}
+                    </div>
                 </div>
 
-                {/* SOMENTE VISUAL */}
                 <div class="botoes">
                     <div class="botaoverm"></div>
                     <div class="botaoazul"></div>

@@ -73,7 +73,13 @@ body {
 
 /* TELA DO VISOR PRINCIPAL */
 .tela_visor{
-    background-color: green;
+    background: repeating-linear-gradient(
+        0deg,
+        #07110a 0,
+        #07110a 2px,
+        #09160c 3px,
+        #09160c 4px
+    );
     border-radius: 5px;
     border: 3px solid black;
     width: 425px;
@@ -84,6 +90,7 @@ body {
     display: flex;
     align-self: center;
     overflow: hidden;
+    box-shadow: inset 0 0 18px rgb(34 255 83 / 18%), 0 0 8px rgb(34 255 83 / 30%);
 }
 
 
@@ -311,7 +318,8 @@ body {
     box-shadow: inset 0 0 18px rgb(34 255 83 / 18%), 0 0 8px rgb(34 255 83 / 30%);
 }
 
-.telastats::after {
+.telastats::after,
+.tela_visor::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -331,7 +339,7 @@ body {
         background-position-y: -8px;
     }
     to {
-        background-position-y: 145px;
+        background-position-y: 250px;
     }
 }
 
@@ -455,4 +463,3 @@ body {
     text-align: center;
     cursor: pointer;
 }
-
