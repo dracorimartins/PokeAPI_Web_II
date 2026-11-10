@@ -179,12 +179,23 @@ body {
     gap: 30px;
 }
 
+.botoes a,
+.botoes a:visited,
+.botoes a:hover,
+.botoes a:active {
+    color: white;
+    text-decoration: none;
+}
+
 .botaoverm {
     background-color: firebrick;
     width: 120px;
     height: 25px;
     border-radius: 20%;
     border: 3px solid black;
+    font-family: Consolas, "Courier New", monospace;
+    color: white;
+    text-align: center;
 }
 
 .botaoazul {
@@ -193,6 +204,11 @@ body {
     height: 25px;
     border-radius: 20%;
     border: 3px solid black;
+    font-family: Consolas, "Courier New", monospace;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
 }
 
 /* DIV DAS BOLINHAS COLORIDAS */

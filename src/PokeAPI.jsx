@@ -215,8 +215,12 @@ return (
                 </div>
 
                 <div class="botoes">
-                    <div class="botaoverm"></div>
-                    <div class="botaoazul"></div>
+                    <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">
+                        <div class="botaoverm">POKEAPI</div>
+                    </a>
+                    <a href="https://github.com/dracorimartins/PokeAPI_Web_II" target="_blank" rel="noopener noreferrer">
+                        <div class="botaoazul">GITHUB</div>
+                    </a>
                 </div>
 
                 <div class="pesquisa">
