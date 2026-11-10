@@ -35,14 +35,14 @@ function PokeAPI() {
     }
 
     function buscarStats(lista) {
-                for (let i = 0; i < lista.length; i++) {
-                    fetch(`https://pokeapi.co/api/v2/pokemon/${lista[i].name}`)
-                        .then(response => /** @type {Promise<Pokemon>} */ (response.json()))
-                        .then(data => {
-                            listaStatsPokemon.push(data)
-                            console.log(listaStatsPokemon[i])
-            })
-        }
+        Promise.all(
+            lista.map(({ name }) =>
+                fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
+                    .then(response => /** @type {Promise<Pokemon>} */ (response.json()))
+            )
+        )
+            .then(data => setListaStatsPokemon(data))
+            .catch(error => console.error(error))
     }
 
 
@@ -95,18 +95,89 @@ return (
 
             <div class="dirbg"> 
                 <div class="telastats">{pokemon?.name}</div>
+                
 
                 <div class="lista">
-                    <div class='local1' id='itemlista'></div>
-                    <div class='local2' id='itemlista'></div>
-                    <div class='local3' id='itemlista'></div>
-                    <div class='local4' id='itemlista'></div>
-                    <div class='local5' id='itemlista'></div>
-                    <div class='local6' id='itemlista'></div>
-                    <div class='local7' id='itemlista'></div>
-                    <div class='local8' id='itemlista'></div>
-                    <div class='local9' id='itemlista'></div>
-                    <div class='local10'id='itemlista'></div>
+                    <div class='local1' id='itemlista'>
+                        <img
+                                src={listaStatsPokemon[0]?.sprites?.other?.['official-artwork']?.front_default}
+                                alt={listaStatsPokemon[0]?.name}
+                            />
+                            <span>{listaStatsPokemon[0]?.name}</span>
+                            <span>{listaStatsPokemon[0]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local2' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[1]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[1]?.name}
+                        />
+                        <span>{listaStatsPokemon[1]?.name}</span>
+                        <span>{listaStatsPokemon[1]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local3' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[2]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[2]?.name}
+                        />
+                        <span>{listaStatsPokemon[2]?.name}</span>
+                        <span>{listaStatsPokemon[2]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local4' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[3]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[3]?.name}
+                        />
+                        <span>{listaStatsPokemon[3]?.name}</span>
+                        <span>{listaStatsPokemon[3]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local5' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[4]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[4]?.name}
+                        />
+                        <span>{listaStatsPokemon[4]?.name}</span>
+                        <span>{listaStatsPokemon[4]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local6' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[5]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[5]?.name}
+                        />
+                        <span>{listaStatsPokemon[5]?.name}</span>
+                        <span>{listaStatsPokemon[5]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local7' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[6]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[6]?.name}
+                        />
+                        <span>{listaStatsPokemon[6]?.name}</span>
+                        <span>{listaStatsPokemon[6]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local8' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[7]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[7]?.name}
+                        />
+                        <span>{listaStatsPokemon[7]?.name}</span>
+                        <span>{listaStatsPokemon[7]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local9' id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[8]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[8]?.name}
+                        />
+                        <span>{listaStatsPokemon[8]?.name}</span>
+                        <span>{listaStatsPokemon[8]?.types[0]?.type.name}</span>
+                    </div>
+                    <div class='local10'id='itemlista'>
+                        <img
+                            src={listaStatsPokemon[9]?.sprites?.other?.['official-artwork']?.front_default}
+                            alt={listaStatsPokemon[9]?.name}
+                        />
+                        <span>{listaStatsPokemon[9]?.name}</span>
+                        <span>{listaStatsPokemon[9]?.types[0]?.type.name}</span>
+                    </div>
                 </div>
 
                 <div class="botaosort">
