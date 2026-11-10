@@ -118,7 +118,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-/*     border: 3px solid black; */
     z-index: 1;
     cursor: pointer;
 }
@@ -126,6 +125,7 @@ body {
     max-width: 55%;
     max-height: 55%;
     object-fit: contain;
+    overflow: hidden;
 }
 
 
@@ -138,6 +138,8 @@ body {
     width: 370px;
     height: 70px;
     z-index: 1;
+    align-items: center;
+    justify-content: center;
 }
 
 /* INPUT DE PESQUISA */
@@ -148,8 +150,15 @@ body {
     width: 345px;
     height: 60px;
     font-size: 25px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
     padding: 0 10px;
     color: black;
+}
+
+.inputpesquisa:focus {
+    outline: none;
+    box-shadow: none;
 }
 
 /* BOTÕES ACIMA PESQUISA */
@@ -260,6 +269,9 @@ body {
     left: 0;
     clip-path: polygon( 100% 0, 60% 0, 35% 20%, 0 20%, 0 100%, 100% 100% );
 }
+/* ////////////////////////////////////////////////////////////////////////////////////////////// */
+/* ////////////////////////////////////////////////////////////////////////////////////////////// */
+/* ////////////////////////////////////////////////////////////////////////////////////////////// */
 
 /*LADO DIREITO DA POKEDEX */
 .dirbg {
@@ -270,16 +282,73 @@ body {
     clip-path: polygon(0 0, 40% 0, 65% 20%, 100% 20%, 100% 100%, 0 100% )
 }
 
-/* TELA DE STATS */
+/* TELA DE STATS (não perguntar como foi feita) */
 .telastats{
-    background-color: black;
-    width: 500px;
+    background: repeating-linear-gradient(
+        0deg,
+        #07110a 0,
+        #07110a 2px,
+        #09160c 3px,
+        #09160c 4px
+    );
+    width: 510px;
     height: 145px;
     position: relative;
     top: 175px;
     left: 50px;
     border-radius: 5%;
-    border: 1px solid black;
+    border: 2px solid #35a853;
+    box-sizing: border-box;
+    padding: 12px 18px;
+    color: #8cff9b;
+    font-family: Consolas, "Courier New", monospace;
+    text-shadow: 0 0 5px rgb(75 255 110 / 65%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    overflow: auto;
+    box-shadow: inset 0 0 18px rgb(34 255 83 / 18%), 0 0 8px rgb(34 255 83 / 30%);
+}
+
+.telastats::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(116 255 140 / 8%) 50%,
+        transparent 100%
+    );
+    background-size: 100% 8px;
+    animation: terminal-scan 8s linear infinite;
+}
+
+@keyframes terminal-scan {
+    from {
+        background-position-y: -8px;
+    }
+    to {
+        background-position-y: 145px;
+    }
+}
+
+.telastats-identificacao,
+.telastats-medidas {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.telastats-identificacao {
+    font-size: 40px;
+    color: #c5ffcf;
+}
+
+.telastats-habilidades {
+    overflow-wrap: anywhere;
 }
 
 /* LISTA DE POKEMON */
@@ -290,7 +359,7 @@ body {
     top: 210px;
     left: 50px;
     border-radius: 3%;
-    border: 1px solid black;
+/*     border: 1px solid black; */
     display: flex;
     flex-wrap: wrap;
     align-content: flex-start;
@@ -309,6 +378,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 #itemlista img {
@@ -317,6 +387,37 @@ body {
     height: 56px;
     max-width: 100%;
     object-fit: contain;
+    cursor: pointer;
+}
+
+.pokemon-card-types {
+    max-width: 100%;
+    white-space: nowrap;
+    font-family: monospace;
+}
+
+/* PAGINAÇÃO */
+.paginacao {
+    width: 295px;
+    position: relative;
+    top: 210px;
+    left: 265px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.paginacao-contador {
+    white-space: nowrap;
+}
+
+.paginacao button {
+    cursor: pointer;
+}
+
+.paginacao button:disabled {
+    cursor: not-allowed;
 }
 
 /* TIPOS */
@@ -355,13 +456,3 @@ body {
     cursor: pointer;
 }
 
-/* REPONSIVIDADE DA COISA TODA */
-/* @media (max-width: 700px) {
-    .esqbg,
-    .dirbg,
-    .esqint,
-    .visor {
-        width: 100%;
-        min-height: 400px;
-    }
-} */
